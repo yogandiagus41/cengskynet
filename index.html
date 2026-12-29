@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CengskyNet | Langganan aplikasi premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar sticky-top bar">
+  <div class="container flex-nowrap gap-2">
+    <a class="navbar-brand brand me-auto" href="#">Cengsky<span>Net</span></a>
+    <a class="nav-link d-none d-md-block me-2" href="#produk" data-i18n="navProducts"></a>
+    <a class="nav-link d-none d-md-block me-2" href="#cara" data-i18n="navHow"></a>
+    <a class="nav-link d-none d-md-block me-2" href="#faq">FAQ</a>
+    <button class="ib" id="lang" aria-label="Language"></button>
+    <button class="ib" id="theme" aria-label="Dark mode"><i class="bi bi-moon-stars"></i></button>
+    <button class="ib cart" data-bs-toggle="offcanvas" data-bs-target="#cart" aria-label="Cart"><i class="bi bi-cart3"></i><b id="count">0</b></button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+        <h1 data-i18n="heroTitle"></h1>
+        <p class="lead" data-i18n="heroText"></p>
+        <a href="#produk" class="btn btn-sun btn-lg" data-i18n="heroBtn"></a>
+      </div>
+      <div class="col-lg-5"><div class="wall" id="wall"></div></div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section id="produk">
+    <h2 data-i18n="prodTitle"></h2>
+    <p class="muted" data-i18n="prodText"></p>
+    <input type="search" id="search" class="form-control form-control-lg mb-3" data-ph="search">
+    <div class="chips" id="chips"></div>
+    <div class="row g-3 align-items-start" id="list"></div>
+  </section>
+
+  <section id="cara">
+    <h2 data-i18n="howTitle"></h2>
+    <p class="muted" data-i18n="howText"></p>
+    <ol class="timeline" id="steps"></ol>
+  </section>
+
+  <section id="faq">
+    <h2 data-i18n="faqTitle"></h2>
+    <div class="accordion" id="faqList"></div>
+  </section>
+</main>
+
+<footer><div class="container"><div class="brand mb-2">Cengsky<span>Net</span></div><p data-i18n="disclaimer"></p><small>© 2026 CengskyNet</small></div></footer>
+
+<button class="floatbar" id="floatbar" data-bs-toggle="offcanvas" data-bs-target="#cart" hidden></button>
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cart">
+  <div class="offcanvas-header"><h2 class="offcanvas-title h4 m-0" data-i18n="cartTitle"></h2><button class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button></div>
+  <div class="offcanvas-body">
+    <div id="items"></div>
+    <div id="checkout">
+      <div class="input-group mt-3"><input id="code" class="form-control text-uppercase" data-ph="codePh" autocomplete="off"><button class="btn btn-outline-primary" id="apply" data-i18n="apply"></button></div>
+      <div id="vmsg" role="status"></div>
+      <div class="receipt">
+        <div><span data-i18n="subtotal"></span><span id="sub"></span></div>
+        <div><span data-i18n="discount"></span><span id="disc"></span></div>
+        <div class="total"><span data-i18n="total"></span><span id="total"></span></div>
+      </div>
+      <button class="btn btn-wa btn-lg w-100" id="buy"><i class="bi bi-bag-check me-2"></i><span data-i18n="buy"></span></button>
+    </div>
+  </div>
+</div>
+<div class="toast-note" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
